@@ -1,7 +1,7 @@
-const Todo = require('../models/Todo');
+import Todo from '../models/Todo.js';
 
 // Get all todos
-exports.getTodos = async (req, res) => {
+export const getTodos = async (req, res) => {
   try {
     const todos = await Todo.find().sort({ createdAt: -1 });
     res.json(todos);
@@ -11,7 +11,7 @@ exports.getTodos = async (req, res) => {
 };
 
 // Create a todo
-exports.createTodo = async (req, res) => {
+export const createTodo = async (req, res) => {
   try {
     const { title } = req.body;
     const newTodo = new Todo({
@@ -25,7 +25,7 @@ exports.createTodo = async (req, res) => {
 };
 
 // Update a todo
-exports.updateTodo = async (req, res) => {
+export const updateTodo = async (req, res) => {
   try {
     const { id } = req.params;
     const { title, completed } = req.body;
@@ -44,7 +44,7 @@ exports.updateTodo = async (req, res) => {
 };
 
 // Delete a todo
-exports.deleteTodo = async (req, res) => {
+export const deleteTodo = async (req, res) => {
   try {
     const { id } = req.params;
     const deletedTodo = await Todo.findByIdAndDelete(id);
